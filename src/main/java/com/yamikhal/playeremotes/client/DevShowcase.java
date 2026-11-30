@@ -138,7 +138,7 @@ final class DevShowcase {
     }
 
     private static void shot(Minecraft minecraft) {
-        //? if >=26.3 {
+        //? if >=26.2 {
         /*Screenshot.grab(minecraft, false);
         *///?} else
         Screenshot.grab(minecraft.gameDirectory, minecraft.getMainRenderTarget(), message -> {});

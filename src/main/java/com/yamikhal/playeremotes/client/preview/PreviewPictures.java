@@ -32,7 +32,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.gui.render.state.pip.PictureInPictureRenderState;
 import net.minecraft.client.renderer.state.CameraRenderState;
 //?}
-//? if >=26.3 {
+//? if >=26.2 {
 /^import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 ^///?}
@@ -254,7 +254,7 @@ public final class PreviewPictures {
 
         @SuppressWarnings("unchecked")
         Renderer(Class<? extends State> type) {
-            //? if <26.3
+            //? if <26.2
             super(Minecraft.getInstance().renderBuffers().bufferSource());
             this.type = (Class<State>) type;
         }
@@ -274,7 +274,7 @@ public final class PreviewPictures {
             return height / 2F;
         }
 
-        //? if >=26.3 {
+        //? if >=26.2 {
         /^// features render after renderToTexture, still inside prepare
         @Override
         public void prepare(State state, GuiRenderState guiState, FeatureRenderDispatcher features, int guiScale) {
@@ -288,7 +288,7 @@ public final class PreviewPictures {
             Minecraft minecraft = Minecraft.getInstance();
             PreviewLighting.setup();
             place(poseStack);
-            poseStack.rotate(new Quaternionf().rotateZ((float) Math.PI));
+            rotatePreview(poseStack);
             minecraft.getEntityRenderDispatcher().submit(state.avatar, new CameraRenderState(), 0, 0, 0, poseStack, collector);
         }
         ^///?} else {
@@ -297,12 +297,23 @@ public final class PreviewPictures {
             Minecraft minecraft = Minecraft.getInstance();
             PreviewLighting.setup();
             place(poseStack);
-            poseStack.mulPose(new Quaternionf().rotateZ((float) Math.PI));
+            rotatePreview(poseStack);
             FeatureRenderDispatcher features = minecraft.gameRenderer.getFeatureRenderDispatcher();
             EmfCompat.beginPreview(minecraft.player);
             minecraft.getEntityRenderDispatcher().submit(state.avatar, new CameraRenderState(), 0, 0, 0, poseStack, features.getSubmitNodeStorage());
             features.renderAllFeatures();
             EmfCompat.endPreview();
+        }
+        //?}
+
+        // 26.3 renamed PoseStack.mulPose to rotate
+        //? if >=26.3 {
+        /^private static void rotatePreview(PoseStack poseStack) {
+            poseStack.rotate(new Quaternionf().rotateZ((float) Math.PI));
+        }
+        ^///?} else {
+        private static void rotatePreview(PoseStack poseStack) {
+            poseStack.mulPose(new Quaternionf().rotateZ((float) Math.PI));
         }
         //?}
 

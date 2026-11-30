@@ -4,13 +4,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.Nullable;
 
-// opening and querying screens, moved from Minecraft to its Gui in 26.3
+// opening and querying screens, moved from Minecraft to its Gui in 26.2
 public final class Screens {
 
     private Screens() {}
 
     public static void open(@Nullable Screen screen) {
-        //? if >=26.3 {
+        //? if >=26.2 {
         /*Minecraft.getInstance().gui.setScreen(screen);
         *///?} else
         Minecraft.getInstance().setScreen(screen);
@@ -18,7 +18,7 @@ public final class Screens {
 
     @Nullable
     public static Screen current() {
-        //? if >=26.3 {
+        //? if >=26.2 {
         /*return Minecraft.getInstance().gui.screen();
         *///?} else
         return Minecraft.getInstance().screen;

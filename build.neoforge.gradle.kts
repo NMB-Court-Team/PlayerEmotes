@@ -83,8 +83,8 @@ tasks {
             "description" to sc.properties["mod.description"],
             "license" to sc.properties["mod.license"],
             "minecraft" to sc.properties["mod.mc_compat"],
-            // 26.3 deprecates logoFile, and NeoForge shows a warning screen for it on startup
-            "icon_key" to if (sc.current.parsed >= "26.3") "iconFile" else "logoFile",
+            // 26.2 deprecates logoFile, and NeoForge shows a warning screen for it on startup
+            "icon_key" to if (sc.current.parsed >= "26.2") "iconFile" else "logoFile",
         )
         props.forEach { (k, v) -> inputs.property(k, v) }
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
