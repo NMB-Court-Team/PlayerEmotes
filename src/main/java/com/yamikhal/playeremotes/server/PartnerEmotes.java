@@ -22,8 +22,8 @@ import java.util.function.Predicate;
 
 // two player emotes. starter plays an intro (holding its last frame) and waits. a request goes to the nearest
 // player in front facing them back, if there is none, or they do not answer in time or leave, anyone walking up
-// and accepting joins instead. once joined both play their part, moving, getting hurt, attacking, dying or
-// leaving ends it for both. server thread only
+// and accepting joins instead. once joined both play their part. either player leaving, disconnecting, dying,
+// changing dimension, or drifting more than 0.35 blocks from the join position ends it for both. server thread only
 public final class PartnerEmotes {
 
     // farthest two players may stand apart to start, in blocks (horizontally)
@@ -249,6 +249,7 @@ public final class PartnerEmotes {
         EmoteTracker.startRunning(starter, waiting.emote, waiting.spec.action(), waiting.options, now, play.id());
         EmoteTracker.startRunning(partner, waiting.emote, waiting.spec.partnerAction(), waiting.options, now, play.id());
         // partner stands next to starter, so whoever may see one of the two is in range of starter
+        EmoteEvents.partnerStarted(play);
         EmoteTracker.broadcast(starter, EmoteNetwork.partnerPlay(play));
     }
 

@@ -102,7 +102,9 @@ public final class EmoteTracker {
 
     public static void stop(ServerPlayer player) {
         PartnerEmotes.leave(player);
-        if (RUNNING.remove(player.getUUID()) != null) {
+        Running removed = RUNNING.remove(player.getUUID());
+        if (removed != null) {
+            EmoteEvents.stopped(player.getUUID(), removed.partnership);
             broadcast(player, EmoteNetwork.remoteStop(player.getUUID(), gameTime(player)));
         }
     }
@@ -140,18 +142,21 @@ public final class EmoteTracker {
         return HELLO.contains(player.getUUID());
     }
 
-    // records a running emote, plain emotes (no partnership) also go to everyone
+    // records a running emote. a plain emote (no partnership) is also sent to that player and to players
+    // in the same dimension within horizontal view distance
     static void startRunning(ServerPlayer player, ResourceLocation emote, ResourceLocation animation, EmoteNetwork.Options options,
                              int startTick, int partnership) {
         RUNNING.put(player.getUUID(), new Running(emote, animation, options, startTick, partnership));
         LAST_PLAY.put(player.getUUID(), now(player));
         if (partnership == 0) {
             broadcast(player, EmoteNetwork.remotePlay(player.getUUID(), animation, options, now(player) - startTick, gameTime(player)));
+            EmoteEvents.soloStarted(player, animation, options);
         }
     }
 
     // forgets the emote of an ended partner emote, clients learn it from the end message
     static void forget(UUID player, int partnership) {
+        EmoteEvents.stopped(player, partnership);
         Running running = RUNNING.get(player);
         if (running != null && running.partnership == partnership) {
             RUNNING.remove(player, running);
